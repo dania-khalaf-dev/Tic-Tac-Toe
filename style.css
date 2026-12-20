@@ -9,12 +9,11 @@ h1 {
   margin: 1px auto;
   color: aliceblue;
   font-weight: lighter;
-  font-size: 40px;
+  font-size: clamp(28px, 7vw, 40px);
   text-shadow: 4px 4px 6px rgb(0, 253, 219);
 }
 #itsBoard {
-  width: 450px;
-  height: 450px;
+  width: min(100% - 24px, 450px);
   margin: 0 auto;
   display: grid;
   background: linear-gradient(
@@ -22,16 +21,16 @@ h1 {
     rgb(130, 179, 240),
     rgba(27, 1, 104, 0.973)
   );
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(3, 1fr)
 }
 .cell {
-  width: 145px;
-  height: 145px;
+  display: grid; 
+  place-items: center;
+  aspect-ratio: 1 / 1;
   border: 3px solid rgb(0, 0, 1);
   box-shadow: 0 0 0 2px;
   text-align: center;
-  line-height: 150px;
-  font-size: 100px;
+  font-size: clamp(48px, 14vw, 100px);
   font-family: cursive;
   text-shadow: 4px 4px 9px rgb(251, 251, 252);
 }
@@ -45,7 +44,7 @@ h1 {
     rgba(200, 115, 215, 0.849)
   );
   border: none;
-  height: 30px;
+  padding: 8px 18px;
   border-radius: 10px;
 }
 #restart:hover {
@@ -56,9 +55,10 @@ h1 {
   color: aliceblue;
 }
 .section{
-  width: 50%;
+ width: min(100% - 24px, 450px);
   margin: auto;
   display: flex;
+ flex-wrap: wrap; gap: 12px;
   justify-content: space-around;
   align-items: center;
 }
